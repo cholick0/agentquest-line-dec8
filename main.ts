@@ -4,8 +4,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Revised after the first test runs: the streak now lives on the profile
+// (working with AgentQuest's existing profiles), and the claim visit starts
+// the next streak, so one mint leads into the next week of check-ins.
 const SENTENCE =
-  "Add a streak badge that seven straight daily check-ins unlock for minting for only 24 hours, so users check in every day to earn it and return at once to mint it before it vanishes.";
+  "Show each profile's check-in streak and let seven straight days unlock a streak badge that can be minted only within 24 hours, so users check in daily to earn it, return to mint it before it expires, and start the next streak.";
 
 // Gate: UTF-8 text of 1 to 240 characters, not only white space.
 function validateGate(text) {
